@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080412">
+<title>SOLO X ESPORTS</title>
+
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --bg:#080412;
+    --p:#b000ff;
+    --r:#ff174d;
+    --gold:#ffd000;
+    --green:#00b94f;
+  }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:#fff;
+    font-family:system-ui,-apple-system,Arial,sans-serif;
+    padding-bottom:92px;
+    overflow-x:hidden;
+  }
+
+  /* STICKY HEADER */
+  header{
+    position:sticky;
+    top:0;
+    z-index:20;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:7px;
+    padding:11px 10px;
+    background:#0b0617;
+    border-bottom:2px solid var(--p);
+    box-shadow:0 4px 14px rgba(176,0,255,0.25);
+  }
+  .logo{
+    font-size:17px;
+    font-weight:1000;
+    font-style:italic;
+    line-height:1.05;
+    letter-spacing:0.3px;
+  }
+  .logo span{color:var(--r)}
+  .header-right{
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .whatsapp{
+    background:var(--green);
+    color:#fff;
+    text-decoration:none;
+    padding:9px 10px;
+    border-radius:12px;
+    font-weight:800;
+    font-size:11px;
+    white-space:nowrap;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    box-shadow:0 2px 10px rgba(0,185,79,0.35);
+  }
+  .coin{
+    background:linear-gradient(90deg,#ffb900,#ff7900);
+    color:#160b00;
+    padding:8px 11px;
+    border-radius:22px;
+    font-weight:1000;
+    font-size:13px;
+    white-space:nowrap;
+    cursor:pointer;
+  }
+  .message{
+    background:#100a20;
+    border:1.5px solid var(--p);
+    color:#fff;
+    border-radius:10px;
+    padding:8px;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .message svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2}
+
+  /* MODE / CONFIG BANNER */
+  .mode-banner{
+    margin:10px 10px 0;
+    padding:10px 12px;
+    border-radius:14px;
+    background:linear-gradient(90deg,#2b0a4d,#120722);
+    border:1.5px solid var(--gold);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    font-size:12px;
+  }
+  .mode-banner.live{
+    border-color:#00e676;
+    background:linear-gradient(90deg,#06331b,#0b1320);
+  }
+  .mode-banner strong{color:var(--gold)}
+  .mode-banner.live strong{color:#00e676}
+  .cfg-btn{
+    background:#1b0c33;
+    color:var(--gold);
+    border:1px solid var(--gold);
+    border-radius:10px;
+    padding:6px 10px;
+    font-size:11px;
+    font-weight:900;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+
+  /* PAGES */
+  .page{display:none}
+  .page.active{display:block;animation:fadeIn 0.2s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  /* HERO BANNER */
+  .hero{
+    display:block;
+    text-decoration:none;
+    color:#fff;
+    margin:12px 10px;
+    padding:28px 14px;
+    text-align:center;
+    border:2px solid var(--p);
+    border-radius:18px;
+    background:linear-gradient(130deg,#31005f,#090416,#590018);
+    box-shadow:0 0 18px rgba(155,0,255,0.55);
+  }
+  .hero .crown{font-size:38px}
+  .hero p{font-weight:700;margin:6px 0;font-size:13px;letter-spacing:1px;color:#f3d6ff}
+  .hero h1{font-size:27px;margin:6px 0;font-weight:1000;font-style:italic}
+  .hero h2{font-size:31px;color:var(--gold);margin:4px 0 8px;font-weight:1000}
+  .join{
+    display:inline-block;
+    background:var(--gold);
+    color:#160b00;
+    padding:12px 30px;
+    border-radius:30px;
+    font-weight:1000;
+    font-size:16px;
+    margin-top:10px;
+    box-shadow:0 4px 16px rgba(255,208,0,0.4);
+  }
+
+  /* HEADINGS & GRIDS */
+  .heading{
+    margin:20px 12px 12px;
+    color:#e7b5ff;
+    font-size:19px;
+    font-weight:1000;
+    font-style:italic;
+    letter-spacing:0.4px;
+  }
+  .categories{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:9px;
+    padding:0 10px;
+  }
+  .cat{
+    background:linear-gradient(145deg,#27004b,#0a0615);
+    border:2px solid var(--p);
+    border-radius:13px;
+    text-align:center;
+    padding:14px 4px;
+    font-size:11px;
+    font-weight:800;
+    box-shadow:0 0 10px rgba(138,0,255,0.35);
+    cursor:pointer;
+  }
+  .cat span{display:block;font-size:26px;margin-bottom:6px}
+
+  /* MATCH & RESULT CARDS */
+  .match{
+    margin:10px;
+    padding:14px;
+    background:linear-gradient(120deg,#1a0c2c,#080514);
+    border:2px solid var(--p);
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(114,0,170,0.4);
+  }
+  .match h3{margin:2px 0 8px;font-size:17px;color:var(--gold)}
+  .info{font-size:13px;line-height:1.85;color:#e0d6f0}
+
+  /* BUTTONS & PANELS */
+  .action{
+    display:block;
+    width:100%;
+    padding:12px 14px;
+    margin-top:10px;
+    border:0;
+    border-radius:25px;
+    background:linear-gradient(90deg,var(--r),var(--p));
+    color:#fff;
+    font-weight:1000;
+    font-size:14px;
+    cursor:pointer;
+    text-align:center;
+    text-decoration:none;
+    box-shadow:0 4px 14px rgba(176,0,255,0.35);
+  }
+  .action.secondary{
+    background:linear-gradient(90deg,#2b0a4d,#120722);
+    border:1.5px solid var(--gold);
+    color:var(--gold);
+    box-shadow:none;
+  }
+  .panels{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    padding:0 10px;
+    margin-top:12px;
+  }
+  .panel{
+    background:linear-gradient(130deg,#260047,#09051a);
+    border:2px solid var(--p);
+    border-radius:15px;
+    padding:15px 10px;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+  .panel h2{font-size:16px;color:var(--gold);margin:8px 0 6px}
+  .panel p{font-size:12px;line-height:1.5;color:#e2d9f3;margin:0 0 10px}
+  .panel .action,.panel .whatsapp{width:100%;font-size:12px;padding:11px 8px;border-radius:22px}
+
+  /* WALLET */
+  .balance{
+    background:linear-gradient(120deg,#4b2100,#160b20);
+    border:2px solid #ffb000;
+    border-radius:18px;
+    text-align:center;
+    padding:22px 16px;
+    margin:12px;
+    box-shadow:0 0 16px rgba(255,176,0,0.25);
+  }
+  .balance h2{margin:6px 0;font-size:16px;color:#ffd87a;letter-spacing:1px}
+  .balance p{margin:4px 0 0;font-size:12px;color:#ddd}
+  .bigcoin{font-size:38px;color:var(--gold);font-weight:1000;line-height:1.1}
+
+  .pay-card{
+    background:linear-gradient(135deg,#1d0638,#090415);
+    border:2px solid var(--p);
+    border-radius:18px;
+    margin:12px;
+    padding:16px 14px;
+    text-align:center;
+    box-shadow:0 0 16px rgba(176,0,255,0.35);
+  }
+  .pay-card h2{margin:2px 0 4px;font-size:18px;color:var(--gold)}
+  .sub-note{font-size:12px;color:#d6c7ea;margin:0 0 12px}
+
+  .amt-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:6px;
+    margin:10px 0;
+  }
+  .amt-btn{
+    background:#140928;
+    color:#fff;
+    border:1.5px solid var(--p);
+    border-radius:10px;
+    padding:10px 2px;
+    font-weight:900;
+    font-size:13px;
+    cursor:pointer;
+  }
+  .amt-btn.active{
+    background:linear-gradient(90deg,#ffb900,#ff7900);
+    color:#160b00;
+    border-color:var(--gold);
+    box-shadow:0 0 10px rgba(255,208,0,0.45);
+  }
+
+  .field-label{
+    display:block;
+    text-align:left;
+    font-size:12px;
+    font-weight:800;
+    color:var(--gold);
+    margin:10px 0 4px;
+  }
+  input[type="number"],input[type="text"],input[type="email"],input[type="password"],textarea,select{
+    width:100%;
+    padding:11px 12px;
+    margin:4px 0;
+    border-radius:10px;
+    background:#100b20;
+    color:#fff;
+    border:1.5px solid var(--p);
+    font-size:13px;
+    outline:none;
+    font-family:inherit;
+  }
+  input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+
+  .status-msg{
+    font-size:12px;
+    font-weight:700;
+    margin:6px 0 0;
+    min-height:16px;
+    text-align:center;
+  }
+
+  /* SCAN & PAY QR CARD */
+  .scan-frame{
+    margin:14px auto 10px;
+    max-width:270px;
+    padding:16px 14px;
+    border-radius:20px;
+    background:radial-gradient(circle at top,#2a1247,#0c0615 72%);
+    border:2px solid var(--gold);
+    box-shadow:0 0 22px rgba(255,208,0,0.28),0 0 18px rgba(176,0,255,0.45);
+  }
+  .scan-tag{
+    display:inline-block;
+    padding:4px 14px;
+    border-radius:999px;
+    background:linear-gradient(90deg,#ffd000,#ff9800);
+    color:#160b00;
+    font-size:11px;
+    font-weight:1000;
+    letter-spacing:1.2px;
+    margin-bottom:10px;
+  }
+  .qr-stage{
+    position:relative;
+    display:inline-block;
+    background:#140d21;
+    padding:10px;
+    border-radius:15px;
+    border:1.5px solid rgba(255,208,0,0.45);
+  }
+  .qr-stage img{
+    display:block;
+    width:205px;
+    height:205px;
+    max-width:100%;
+    border-radius:10px;
+    object-fit:contain;
+    background:#fff;
+  }
+  .qr-emblem{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:radial-gradient(circle,#331c00,#0b0601);
+    border:2px solid var(--gold);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--gold);
+    font-size:18px;
+    font-weight:1000;
+    box-shadow:0 0 12px rgba(0,0,0,0.85);
+    pointer-events:none;
+  }
+  .qr-meta{margin-top:9px;font-size:12px;font-weight:800;color:var(--gold)}
+  .qr-apps{font-size:11px;color:#e7b5ff;margin-top:3px}
+  .qr-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 6px}
+  .qr-upload-btn,.qr-reset-btn{
+    border-radius:10px;
+    padding:8px 12px;
+    font-size:11px;
+    font-weight:800;
+    cursor:pointer;
+  }
+  .qr-upload-btn{background:#1b0c33;color:var(--gold);border:1px solid var(--gold)}
+  .qr-reset-btn{background:#140924;color:#eee;border:1px solid var(--p)}
+
+  .wa-proof{
+    display:block;
+    width:100%;
+    text-decoration:none;
+    text-align:center;
+    background:var(--green);
+    color:#fff;
+    padding:11px;
+    border-radius:25px;
+    font-weight:1000;
+    font-size:14px;
+    margin-top:10px;
+  }
+  .admin-open-btn{
+    display:block;
+    width:100%;
+    margin-top:10px;
+    padding:11px;
+    border-radius:25px;
+    border:1.5px solid var(--gold);
+    background:linear-gradient(90deg,#2c1600,#19092b);
+    color:var(--gold);
+    font-weight:900;
+    font-size:13px;
+    cursor:pointer;
+  }
+
+  /* PROFILE & AUTH */
+  .profilebox{
+    background:linear-gradient(120deg,#27004d,#0a0615);
+    border:2px solid var(--p);
+    border-radius:18px;
+    margin:12px;
+    padding:20px 14px;
+    text-align:center;
+    box-shadow:0 0 14px rgba(176,0,255,0.3);
+  }
+  .avatar{font-size:52px}
+  .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .auth-tab{
+    padding:9px;
+    border-radius:10px;
+    border:1.5px solid var(--p);
+    background:#120824;
+    color:#fff;
+    font-weight:900;
+    font-size:12px;
+    cursor:pointer;
+  }
+  .auth-tab.active{background:var(--gold);color:#160b00;border-color:var(--gold)}
+
+  /* ADMIN SECTION */
+  .req-card{
+    background:#120824;
+    border:1.5px solid var(--p);
+    border-radius:14px;
+    padding:12px;
+    margin-top:10px;
+    text-align:left;
+    font-size:12px;
+  }
+  .badge{
+    display:inline-block;
+    padding:2px 8px;
+    border-radius:999px;
+    font-size:10px;
+    font-weight:900;
+    text-transform:uppercase;
+  }
+  .badge.pending{background:#ffb000;color:#160b00}
+  .badge.approved{background:#00e676;color:#062111}
+  .badge.rejected{background:#ff5252;color:#fff}
+  .req-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .btn-approve{background:#00b94f;color:#fff;border:0;border-radius:10px;padding:8px;font-weight:900;cursor:pointer}
+  .btn-reject{background:#d50000;color:#fff;border:0;border-radius:10px;padding:8px;font-weight:900;cursor:pointer}
+
+  /* MODALS */
+  .modal-backdrop{
+    position:fixed;
+    inset:0;
+    z-index:50;
+    background:rgba(4,2,10,0.85);
+    backdrop-filter:blur(4px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:14px;
+  }
+  .modal-backdrop.open{display:flex}
+  .modal-box{
+    width:100%;
+    max-width:430px;
+    max-height:88vh;
+    overflow-y:auto;
+    background:linear-gradient(145deg,#21083d,#0a0516);
+    border:2px solid var(--gold);
+    border-radius:18px;
+    padding:18px 16px;
+    box-shadow:0 0 24px rgba(176,0,255,0.45);
+  }
+  .modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .modal-head h3{margin:0;font-size:17px;color:var(--gold)}
+  .modal-close{background:#170929;color:#fff;border:1px solid var(--p);border-radius:9px;padding:5px 10px;font-weight:900;cursor:pointer}
+  .modal-note{font-size:11px;color:#d8c6ef;margin:0 0 10px;line-height:1.45}
+
+  /* FIXED BOTTOM NAVIGATION */
+  .bottom{
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:76px;
+    z-index:20;
+    display:flex;
+    align-items:center;
+    justify-content:space-around;
+    background:#090514;
+    border-top:2px solid var(--p);
+    box-shadow:0 -2px 16px rgba(120,0,185,0.5);
+  }
+  .nav{
+    flex:1;
+    text-align:center;
+    color:#e6dcff;
+    font-size:11px;
+    font-weight:800;
+    cursor:pointer;
+    padding:8px 0;
+    user-select:none;
+  }
+  .nav .ico{display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:3px;height:28px}
+  .nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .nav.active{color:var(--r)}
+</style>
+</head>
+
+<body>
+
+<!-- STICKY HEADER -->
+<header>
+  <div class="logo">SOLO <span>X</span><br>ESPORTS</div>
+  <div class="header-right">
+    <a class="whatsapp" href="https://chat.whatsapp.com/HYhhbf42dggAokGcNXnGCB?s=cl&p=a&iam=2" target="_blank" rel="noopener">🟢 JOIN WHATSAPP</a>
+    <div class="coin" onclick="showPage('wallet', document.querySelectorAll('.nav')[3])">🪙 <span id="topCoins">0</span></div>
+    <button type="button" class="message" aria-label="Support" onclick="showPage('support')">
+      <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l2-5.5A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- FIREBASE STATUS BANNER -->
+<div id="modeBanner" class="mode-banner">
+  <div>
+    <strong id="modeTitle">DEMO / OFFLINE MODE</strong><br>
+    <span id="modeSub" style="color:#d8c6ef">Firebase config not set yet. Using local fallback.</span>
+  </div>
+  <button type="button" class="cfg-btn" onclick="openConfigModal()">⚙️ Firebase</button>
+</div>
+
+<!-- HOME PAGE -->
+<div id="home" class="page active">
+  <a class="hero" href="https://chat.whatsapp.com/HYhhbf42dggAokGcNXnGCB?s=cl&p=a&iam=2" target="_blank" rel="noopener">
+    <div class="crown">👑</div>
+    <p>WELCOME TO</p>
+    <h1>SOLO X ESPORTS</h1>
+    <h2>TOURNAMENT</h2>
+    <p>YOUR ESPORTS • YOUR LEGACY</p>
+    <span class="join">JOIN NOW ➜</span>
+  </a>
+
+  <div class="heading">🏆 TOURNAMENT CATEGORIES</div>
+  <div class="categories">
+    <div class="cat" onclick="showPage('matches', document.querySelectorAll('.nav')[1])"><span>🔥</span>FF SURVIVAL</div>
+    <div class="cat" onclick="showPage('matches', document.querySelectorAll('.nav')[1])"><span>🌴</span>FF FULL MAP</div>
+    <div class="cat" onclick="showPage('matches', document.querySelectorAll('.nav')[1])"><span>⚔️</span>CS SCRIMS</div>
+    <div class="cat" onclick="showPage('matches', document.querySelectorAll('.nav')[1])"><span>🐺</span>LONE WOLF</div>
+    <div class="cat" onclick="showPage('matches', document.querySelectorAll('.nav')[1])"><span>🎯</span>CS ONLY HEAD</div>
+    <div class="cat" onclick="showPage('matches', document.querySelectorAll('.nav')[1])"><span>👑</span>CLASH SQUAD</div>
+    <div class="cat" onclick="showPage('matches', document.querySelectorAll('.nav')[1])"><span>💥</span>LW HEAD</div>
+  </div>
+
+  <div class="heading">🔴 LIVE TOURNAMENTS</div>
+  <div id="homeMatches"></div>
+
+  <div class="panels">
+    <div class="panel">
+      <div>
+        <div style="font-size:34px">🎁</div>
+        <h2>DAILY REWARDS</h2>
+        <p>Stay connected with our gaming community.</p>
+      </div>
+      <a class="whatsapp" href="https://chat.whatsapp.com/HYhhbf42dggAokGcNXnGCB?s=cl&p=a&iam=2" target="_blank" rel="noopener">JOIN COMMUNITY</a>
+    </div>
+    <div class="panel">
+      <div>
+        <div style="font-size:34px">🏆</div>
+        <h2>TOURNAMENT RESULTS</h2>
+        <p>Check latest results here.</p>
+      </div>
+      <button type="button" class="action" onclick="showPage('results', document.querySelectorAll('.nav')[2])">CHECK RESULTS</button>
+    </div>
+  </div>
+</div>
+
+<!-- MATCHES PAGE -->
+<div id="matches" class="page">
+  <div class="heading">🏆 ALL MATCHES</div>
+  <div id="allMatches"></div>
+</div>
+
+<!-- RESULTS PAGE -->
+<div id="results" class="page">
+  <div class="heading">🏆 TOURNAMENT RESULTS</div>
+  <div id="resultsList"></div>
+</div>
+
+<!-- WALLET PAGE -->
+<div id="wallet" class="page">
+  <div class="heading">💎 MY WALLET</div>
+
+  <div class="balance">
+    <div class="bigcoin">🪙</div>
+    <h2>MY COINS</h2>
+    <div class="bigcoin" id="walletCoins">0</div>
+    <p id="walletUserLabel">Guest / Demo Balance</p>
+  </div>
+
+  <div class="pay-card">
+    <h2>⚡ ADD COINS</h2>
+    <p class="sub-note">FamApp / QR Scan karo, WhatsApp proof bhejo, aur request submit karo • 1 Coin = ₹<span id="coinRateText">1</span></p>
+
+    <div class="amt-grid">
+      <button type="button" class="amt-btn" onclick="selectAmount(10, this)">₹10</button>
+      <button type="button" class="amt-btn" onclick="selectAmount(20, this)">₹20</button>
+      <button type="button" class="amt-btn active" onclick="selectAmount(50, this)">₹50</button>
+      <button type="button" class="amt-btn" onclick="selectAmount(100, this)">₹100</button>
+      <button type="button" class="amt-btn" onclick="selectAmount(200, this)">₹200</button>
+    </div>
+
+    <label class="field-label" for="customAmount">Custom Amount (₹):</label>
+    <input type="number" id="customAmount" min="1" value="50" oninput="onCustomAmount()" placeholder="Enter amount in ₹">
+
+    <label class="field-label" for="proofNote">FamApp / Payment Proof Note (optional):</label>
+    <input type="text" id="proofNote" placeholder="e.g. Paid via FamApp, sent SS on WhatsApp">
+
+    <div id="qrStatusMsg" class="status-msg"></div>
+
+    <div class="scan-frame">
+      <div class="scan-tag">SCAN &amp; PAY</div>
+      <div class="qr-stage">
+        <img id="upiQrImg" src="1000035781_2.jpg" alt="SOLO X ESPORTS Payment QR Code" onerror="handleQrFallback(this)">
+        <div id="qrEmblem" class="qr-emblem" aria-hidden="true" style="display:none">⚡</div>
+      </div>
+      <div class="qr-meta">
+        Pay ₹<span id="payAmtLabel">50</span> ➜ Get <span id="payCoinsLabel">50</span> Coins
+      </div>
+      <div class="qr-apps">SOLO X ESPORTS • PhonePe • GPay • Paytm • BHIM</div>
+    </div>
+
+    <div class="qr-actions">
+      <label class="qr-upload-btn" for="customQrFile">📷 Upload Custom QR</label>
+      <input type="file" id="customQrFile" accept="image/*" style="display:none" onchange="handleCustomQrUpload(event)">
+      <button type="button" class="qr-reset-btn" id="resetQrBtn" onclick="resetCustomQr()" style="display:none">↺ Reset QR</button>
+    </div>
+
+    <a id="waProofBtn" class="wa-proof" href="#" target="_blank" rel="noopener" onclick="return updateWaProofLink()">🟢 SEND PROOF ON WHATSAPP</a>
+    <button type="button" class="action" onclick="submitCoinRequest()">📤 SUBMIT COIN REQUEST</button>
+    <button type="button" class="admin-open-btn" onclick="openAdminPanel()">🔐 ADMIN PANEL</button>
+
+    <div id="myRequestsBox" style="margin-top:14px"></div>
+  </div>
+</div>
+
+<!-- PROFILE PAGE -->
+<div id="profile" class="page">
+  <div class="heading">👤 MY PROFILE</div>
+  <div class="profilebox">
+    <div class="avatar">👤</div>
+    <h2 id="profileName" style="color:var(--gold);margin:10px 0 4px">GUEST PLAYER</h2>
+    <p id="profileEmail" style="color:#d6c7ea;font-size:12px;margin:0 0 6px">Not signed in</p>
+    <p id="profileUid" style="color:#9f85c4;font-size:11px;margin:0 0 12px;word-break:break-all"></p>
+    <hr style="border:0;border-top:1px solid #7c00aa;margin:14px 0">
+    <h3 style="margin:0 0 6px;font-size:15px">🪙 MY COINS</h3>
+    <div class="bigcoin" id="profileCoins">0</div>
+
+    <div id="authCard" style="margin-top:16px;text-align:left">
+      <div class="auth-tabs">
+        <button type="button" id="tabLogin" class="auth-tab active" onclick="switchAuthTab('login')">LOGIN</button>
+        <button type="button" id="tabSignup" class="auth-tab" onclick="switchAuthTab('signup')">SIGN UP</button>
+      </div>
+      <label class="field-label" for="authEmail">Email:</label>
+      <input type="email" id="authEmail" placeholder="player@example.com">
+      <label class="field-label" for="authPassword">Password:</label>
+      <input type="password" id="authPassword" placeholder="Minimum 6 characters">
+      <button type="button" id="authSubmitBtn" class="action" onclick="submitAuth()">LOGIN</button>
+      <div id="authMsg" class="status-msg"></div>
+    </div>
+
+    <button type="button" id="logoutBtn" class="action secondary" style="display:none;margin-top:14px" onclick="logoutUser()">LOGOUT</button>
+    <button type="button" class="admin-open-btn" onclick="openAdminPanel()">🔐 ADMIN PANEL</button>
+  </div>
+</div>
+
+<!-- SUPPORT PAGE -->
+<div id="support" class="page">
+  <div class="heading">💬 MESSAGE / SUPPORT</div>
+  <div class="panel" style="margin:12px">
+    <div style="font-size:40px">🛟</div>
+    <h2>NEED HELP?</h2>
+    <p>Join our official WhatsApp group for tournament updates, payment verification, and support.</p>
+    <a class="whatsapp" href="https://chat.whatsapp.com/HYhhbf42dggAokGcNXnGCB?s=cl&p=a&iam=2" target="_blank" rel="noopener">CONTACT ON WHATSAPP</a>
+  </div>
+</div>
+
+<!-- FIREBASE CONFIG MODAL -->
+<div id="configModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="configTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="configTitle">⚙️ FIREBASE SETUP</h3>
+      <button type="button" class="modal-close" onclick="closeConfigModal()">✕</button>
+    </div>
+    <p class="modal-note">
+      Paste your Firebase Web Config JSON (from Firebase Console → Project Settings) and optional Admin Email/UID. Saved in <code>localStorage</code>.
+    </p>
+    <label class="field-label" for="fbConfigInput">Firebase Config JSON:</label>
+    <textarea id="fbConfigInput" rows="6" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea>
+    <label class="field-label" for="adminEmailInput">Admin Email (optional):</label>
+    <input type="email" id="adminEmailInput" placeholder="admin@soloxesports.com">
+    <label class="field-label" for="adminUidInput">Admin UID (optional):</label>
+    <input type="text" id="adminUidInput" placeholder="Firebase Auth UID">
+    <button type="button" class="action" onclick="saveFirebaseConfig()">SAVE &amp; CONNECT</button>
+    <button type="button" class="action secondary" onclick="clearFirebaseConfig()">CLEAR CONFIG (DEMO MODE)</button>
+    <div id="configMsg" class="status-msg"></div>
+  </div>
+</div>
+
+<!-- ADMIN MODAL -->
+<div id="adminModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="adminTitle">🔐 ADMIN PANEL</h3>
+      <button type="button" class="modal-close" onclick="closeAdminModal()">✕</button>
+    </div>
+    <div id="adminDeniedBox" class="modal-note">
+      Access restricted to Firebase Auth users matching configured Admin Email or UID. Sign in from Profile and configure Admin Email/UID in Firebase Setup.
+    </div>
+    <div id="adminAuthorizedBox" style="display:none">
+      <h4 style="color:var(--gold);margin:8px 0 4px">🏆 CREATE MATCH</h4>
+      <input type="text" id="matchName" placeholder="Match Name (e.g. Solo Survival #1)">
+      <input type="text" id="matchMode" placeholder="Mode (e.g. FF Survival)">
+      <input type="text" id="matchTime" placeholder="Time (e.g. Today 8:00 PM)">
+      <input type="text" id="matchEntry" placeholder="Entry (e.g. 20 Coins)">
+      <button type="button" class="action" onclick="createMatch()">PUBLISH MATCH</button>
+
+      <h4 style="color:var(--gold);margin:16px 0 4px">🥇 PUBLISH RESULT</h4>
+      <input type="text" id="resultTitle" placeholder="Tournament Title">
+      <input type="text" id="resultWinner" placeholder="Winner / Top Squad">
+      <input type="text" id="resultPrize" placeholder="Prize / Details">
+      <button type="button" class="action" onclick="createResult()">PUBLISH RESULT</button>
+
+      <h4 style="color:var(--gold);margin:16px 0 4px">🪙 COIN REQUESTS</h4>
+      <div id="adminRequestsList"></div>
+    </div>
+    <div id="adminMsg" class="status-msg"></div>
+  </div>
+</div>
+
+<!-- FIXED BOTTOM NAVIGATION -->
+<nav class="bottom">
+  <div class="nav active" onclick="showPage('home', this)"><span class="ico">⌂</span>Home</div>
+  <div class="nav" onclick="showPage('matches', this)"><span class="ico">▦</span>Matches</div>
+  <div class="nav" onclick="showPage('results', this)"><span class="ico">🏆</span>Results</div>
+  <div class="nav" onclick="showPage('wallet', this)"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="15" rx="2"/><path d="M3 8V5a2 2 0 0 1 2-2h14"/><path d="M16 13h5"/></svg></span>Wallet</div>
+  <div class="nav" onclick="showPage('profile', this)"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Profile</div>
+</nav>
+
+<script type="module">
+import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import {
+  getAuth, onAuthStateChanged, signInWithEmailAndPassword,
+  createUserWithEmailAndPassword, signOut
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import {
+  getFirestore, doc, setDoc, getDoc, collection, addDoc,
+  onSnapshot, runTransaction, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+const WHATSAPP = "https://chat.whatsapp.com/HYhhbf42dggAokGcNXnGCB?s=cl&p=a&iam=2";
+const DEFAULT_QR_IMAGE = "1000035781_2.jpg";
+const COIN_RATE = 1;
+
+const KEYS = {
+  fbConfig: "sx_fb_config",
+  adminEmail: "sx_admin_email",
+  adminUid: "sx_admin_uid",
+  qr: "sx_custom_qr",
+  demoCoins: "sx_demo_coins",
+  demoMatches: "sx_demo_matches",
+  demoResults: "sx_demo_results",
+  demoRequests: "sx_demo_requests"
+};
+
+let auth = null;
+let db = null;
+let firebaseReady = false;
+let currentUser = null;
+let currentAmount = 50;
+let authMode = "login";
+let customQrDataUrl = readStorage(KEYS.qr, "");
+
+let matchesData = [];
+let resultsData = [];
+let requestsData = [];
+let demoCoins = Number(readStorage(KEYS.demoCoins, "0")) || 0;
+let userCoins = 0;
+
+let unsubs = [];
+
+function safe(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+function readStorage(k, fb = "") {
+  try { const v = localStorage.getItem(k); return v !== null ? v : fb; } catch { return fb; }
+}
+function writeStorage(k, v) {
+  try { localStorage.setItem(k, v); return true; } catch { return false; }
+}
+
+function getAdminConfig() {
+  return {
+    email: readStorage(KEYS.adminEmail, "").trim().toLowerCase(),
+    uid: readStorage(KEYS.adminUid, "").trim()
+  };
+}
+function isAdminUser(user) {
+  if (!user) return false;
+  const cfg = getAdminConfig();
+  const emailMatch = cfg.email && (user.email || "").toLowerCase() === cfg.email;
+  const uidMatch = cfg.uid && user.uid === cfg.uid;
+  return Boolean(emailMatch || uidMatch);
+}
+
+/* NAVIGATION */
+window.showPage = function(id, el) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById(id)?.classList.add("active");
+  document.querySelectorAll(".nav").forEach(n => n.classList.remove("active"));
+  if (el) el.classList.add("active");
+  window.scrollTo(0, 0);
+};
+
+/* BANNER & COIN RENDER */
+function updateBanner() {
+  const banner = document.getElementById("modeBanner");
+  const title = document.getElementById("modeTitle");
+  const sub = document.getElementById("modeSub");
+  if (firebaseReady) {
+    banner.classList.add("live");
+    title.innerText = "FIREBASE LIVE MODE";
+    sub.innerText = currentUser
+      ? `Connected • ${currentUser.email || currentUser.uid}`
+      : "Connected • Sign in from Profile to sync coins";
+  } else {
+    banner.classList.remove("live");
+    title.innerText = "DEMO / OFFLINE MODE";
+    sub.innerText = "Firebase config not set yet. Using local fallback.";
+  }
+}
+
+function renderCoins() {
+  const bal = firebaseReady ? (currentUser ? userCoins : 0) : demoCoins;
+  document.getElementById("topCoins").innerText = bal;
+  document.getElementById("walletCoins").innerText = bal;
+  document.getElementById("profileCoins").innerText = bal;
+  document.getElementById("walletUserLabel").innerText = firebaseReady
+    ? (currentUser ? `Synced: ${currentUser.email || currentUser.uid}` : "Sign in to sync Firestore balance")
+    : "Demo / Offline Balance";
+}
+
+function renderMatchesAndResults() {
+  const mHtml = matchesData.map(m => `
+    <div class="match">
+      <h3>🏆 ${safe(m.name || "Tournament Match")}</h3>
+      <div class="info">
+        🎮 Mode: ${safe(m.mode || "Solo")}<br>
+        🕒 Time: ${safe(m.time || "TBA")}<br>
+        🏅 Entry: ${safe(m.entry || "Free")}
+      </div>
+      <a class="action" href="${WHATSAPP}" target="_blank" rel="noopener">JOIN NOW ➜</a>
+    </div>
+  `).join("");
+  const emptyM = '<div class="panel" style="margin:10px"><p style="margin:0">No live matches yet.</p></div>';
+  document.getElementById("homeMatches").innerHTML = mHtml || emptyM;
+  document.getElementById("allMatches").innerHTML = mHtml || emptyM;
+
+  const rHtml = resultsData.map(r => `
+    <div class="match">
+      <h3>🥇 ${safe(r.title || "Result")}</h3>
+      <div class="info">
+        👑 Winner: ${safe(r.winner || "TBA")}<br>
+        🎁 Prize: ${safe(r.prize || "-")}
+      </div>
+    </div>
+  `).join("");
+  document.getElementById("resultsList").innerHTML = rHtml || `
+    <div class="panel" style="margin:12px">
+      <div style="font-size:40px">🥇</div>
+      <h2>RESULTS</h2>
+      <p>Latest tournament winners and match results will appear here.</p>
+      <a class="whatsapp" href="${WHATSAPP}" target="_blank" rel="noopener">CHECK ON WHATSAPP</a>
+    </div>
+  `;
+}
+
+function renderRequests() {
+  const myBox = document.getElementById("myRequestsBox");
+  const mine = firebaseReady && currentUser
+    ? requestsData.filter(r => r.userId === currentUser.uid)
+    : requestsData;
+
+  myBox.innerHTML = mine.slice(0, 6).map(r => `
+    <div class="req-card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b>₹${safe(r.amount)} (${safe(r.coins)} Coins)</b>
+        <span class="badge ${safe(r.status || "pending")}">${safe(r.status || "pending")}</span>
+      </div>
+      <div style="color:#d6c7ea;margin-top:4px">${safe(r.note || "FamApp / QR proof")}</div>
+    </div>
+  `).join("");
+
+  const adminBox = document.getElementById("adminRequestsList");
+  if (!adminBox) return;
+  adminBox.innerHTML = requestsData.map(r => `
+    <div class="req-card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b>₹${safe(r.amount)} ➜ ${safe(r.coins)} Coins</b>
+        <span class="badge ${safe(r.status || "pending")}">${safe(r.status || "pending")}</span>
+      </div>
+      <div style="color:#d6c7ea;margin-top:4px">User: ${safe(r.userEmail || r.userId || "Demo")}</div>
+      <div style="color:#b89fd9">${safe(r.note || "")}</div>
+      ${r.status === "pending" ? `
+        <div class="req-actions">
+          <button type="button" class="btn-approve" onclick="reviewRequest('${safe(r.id)}','approved')">APPROVE</button>
+          <button type="button" class="btn-reject" onclick="reviewRequest('${safe(r.id)}','rejected')">REJECT</button>
+        </div>
+      ` : ""}
+    </div>
+  `).join("") || '<p class="modal-note">No coin requests yet.</p>';
+}
+
+/* WALLET & QR */
+window.handleQrFallback = function(img) {
+  if (img.dataset.fallbackApplied === "1") return;
+  img.dataset.fallbackApplied = "1";
+  document.getElementById("qrEmblem").style.display = "flex";
+  img.src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" +
+    encodeURIComponent("SOLO X ESPORTS - Rs " + currentAmount + " FamApp Proof");
+};
+
+function updatePaymentUI() {
+  const amt = Math.max(1, Math.floor(Number(currentAmount) || 1));
+  currentAmount = amt;
+  document.getElementById("coinRateText").innerText = COIN_RATE;
+  document.getElementById("payAmtLabel").innerText = amt;
+  document.getElementById("payCoinsLabel").innerText = amt * COIN_RATE;
+  document.getElementById("customAmount").value = amt;
+
+  const qrImg = document.getElementById("upiQrImg");
+  const resetBtn = document.getElementById("resetQrBtn");
+  qrImg.dataset.fallbackApplied = "0";
+  document.getElementById("qrEmblem").style.display = "none";
+  if (customQrDataUrl) {
+    qrImg.src = customQrDataUrl;
+    resetBtn.style.display = "inline-block";
+  } else {
+    qrImg.src = DEFAULT_QR_IMAGE;
+    resetBtn.style.display = "none";
+  }
+}
+
+window.selectAmount = function(amt, btn) {
+  currentAmount = amt;
+  document.querySelectorAll(".amt-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  updatePaymentUI();
+};
+
+window.onCustomAmount = function() {
+  const val = Number(document.getElementById("customAmount").value);
+  if (val > 0) {
+    currentAmount = Math.floor(val);
+    document.getElementById("payAmtLabel").innerText = currentAmount;
+    document.getElementById("payCoinsLabel").innerText = currentAmount * COIN_RATE;
+  }
+};
+
+window.handleCustomQrUpload = function(e) {
+  const file = e.target?.files?.[0];
+  if (!file || !file.type.startsWith("image/")) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    customQrDataUrl = String(ev.target?.result || "");
+    writeStorage(KEYS.qr, customQrDataUrl);
+    updatePaymentUI();
+  };
+  reader.readAsDataURL(file);
+  e.target.value = "";
+};
+
+window.resetCustomQr = function() {
+  customQrDataUrl = "";
+  try { localStorage.removeItem(KEYS.qr); } catch {}
+  updatePaymentUI();
+};
+
+window.updateWaProofLink = function() {
+  const note = document.getElementById("proofNote").value.trim();
+  const text = `Hi SOLO X ESPORTS,\nPaid ₹${currentAmount} (${currentAmount * COIN_RATE} Coins) via FamApp/QR.\n${note ? "Note: " + note : "Sharing payment screenshot."}`;
+  document.getElementById("waProofBtn").href = "https://wa.me/?text=" + encodeURIComponent(text);
+  return true;
+};
+
+window.submitCoinRequest = async function() {
+  const msg = document.getElementById("qrStatusMsg");
+  const amt = Math.max(1, Math.floor(Number(document.getElementById("customAmount").value) || currentAmount));
+  const note = document.getElementById("proofNote").value.trim() || "FamApp / QR proof";
+  const reqObj = {
+    userId: currentUser ? currentUser.uid : "demo-user",
+    userEmail: currentUser ? (currentUser.email || "") : "demo@local",
+    amount: amt,
+    coins: amt * COIN_RATE,
+    note,
+    status: "pending",
+    createdAt: Date.now()
+  };
+
+  if (!firebaseReady) {
+    requestsData.unshift({ id: "demo-" + Date.now(), ...reqObj });
+    writeStorage(KEYS.demoRequests, JSON.stringify(requestsData));
+    renderRequests();
+    msg.style.color = "#ffd000";
+    msg.innerText = "Demo request saved locally. Configure Firebase for real sync.";
+    return;
+  }
+
+  if (!currentUser) {
+    msg.style.color = "#ff5252";
+    msg.innerText = "Please sign in from Profile before submitting a coin request.";
+    return;
+  }
+
+  try {
+    await addDoc(collection(db, "coin_requests"), { ...reqObj, createdAtServer: serverTimestamp() });
+    document.getElementById("proofNote").value = "";
+    msg.style.color = "#00e676";
+    msg.innerText = "Coin request submitted! Waiting for admin approval.";
+  } catch (err) {
+    msg.style.color = "#ff5252";
+    msg.innerText = err.message || "Failed to submit request.";
+  }
+};
+
+/* FIREBASE CONFIG MODAL */
+window.openConfigModal = function() {
+  document.getElementById("fbConfigInput").value = readStorage(KEYS.fbConfig, "");
+  document.getElementById("adminEmailInput").value = readStorage(KEYS.adminEmail, "");
+  document.getElementById("adminUidInput").value = readStorage(KEYS.adminUid, "");
+  document.getElementById("configMsg").innerText = "";
+  document.getElementById("configModal").classList.add("open");
+};
+window.closeConfigModal = function() {
+  document.getElementById("configModal").classList.remove("open");
+};
+
+window.saveFirebaseConfig = async function() {
+  const msg = document.getElementById("configMsg");
+  const raw = document.getElementById("fbConfigInput").value.trim();
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+    if (!parsed.apiKey || !parsed.projectId) throw new Error("Missing apiKey or projectId");
+  } catch (e) {
+    msg.style.color = "#ff5252";
+    msg.innerText = "Invalid Firebase Config JSON: " + e.message;
+    return;
+  }
+  writeStorage(KEYS.fbConfig, JSON.stringify(parsed));
+  writeStorage(KEYS.adminEmail, document.getElementById("adminEmailInput").value.trim());
+  writeStorage(KEYS.adminUid, document.getElementById("adminUidInput").value.trim());
+  await initFirebase();
+  msg.style.color = "#00e676";
+  msg.innerText = "Firebase connected!";
+  setTimeout(closeConfigModal, 700);
+};
+
+window.clearFirebaseConfig = async function() {
+  try { localStorage.removeItem(KEYS.fbConfig); } catch {}
+  unsubs.forEach(u => u());
+  unsubs = [];
+  firebaseReady = false;
+  auth = null;
+  db = null;
+  currentUser = null;
+  loadDemoData();
+  updateBanner();
+  renderCoins();
+  renderMatchesAndResults();
+  renderRequests();
+  syncProfileUI();
+  closeConfigModal();
+};
+
+/* AUTH */
+window.switchAuthTab = function(mode) {
+  authMode = mode;
+  document.getElementById("tabLogin").classList.toggle("active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("active", mode === "signup");
+  document.getElementById("authSubmitBtn").innerText = mode === "login" ? "LOGIN" : "SIGN UP";
+};
+
+window.submitAuth = async function() {
+  const msg = document.getElementById("authMsg");
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPassword").value;
+  if (!firebaseReady || !auth) {
+    msg.style.color = "#ff5252";
+    msg.innerText = "Configure Firebase first using the ⚙️ Firebase button.";
+    return;
+  }
+  try {
+    if (authMode === "login") {
+      await signInWithEmailAndPassword(auth, email, pass);
+    } else {
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      await setDoc(doc(db, "users", cred.user.uid), {
+        email: cred.user.email,
+        coins: 0,
+        createdAt: serverTimestamp()
+      }, { merge: true });
+    }
+    msg.style.color = "#00e676";
+    msg.innerText = "Authenticated!";
+  } catch (err) {
+    msg.style.color = "#ff5252";
+    msg.innerText = err.message || "Auth error.";
+  }
+};
+
+window.logoutUser = async function() {
+  if (auth) await signOut(auth);
+};
+
+function syncProfileUI() {
+  const authCard = document.getElementById("authCard");
+  const logoutBtn = document.getElementById("logoutBtn");
+  if (firebaseReady && currentUser) {
+    document.getElementById("profileName").innerText = isAdminUser(currentUser) ? "ADMIN ACCOUNT" : "PLAYER ACCOUNT";
+    document.getElementById("profileEmail").innerText = currentUser.email || "Signed in";
+    document.getElementById("profileUid").innerText = "UID: " + currentUser.uid;
+    authCard.style.display = "none";
+    logoutBtn.style.display = "block";
+  } else {
+    document.getElementById("profileName").innerText = "GUEST PLAYER";
+    document.getElementById("profileEmail").innerText = firebaseReady ? "Sign in to sync profile" : "Demo / Offline Mode";
+    document.getElementById("profileUid").innerText = "";
+    authCard.style.display = "block";
+    logoutBtn.style.display = "none";
+  }
+}
+
+/* ADMIN PANEL */
+window.openAdminPanel = function() {
+  const allowed = firebaseReady && isAdminUser(currentUser);
+  document.getElementById("adminDeniedBox").style.display = allowed ? "none" : "block";
+  document.getElementById("adminAuthorizedBox").style.display = allowed ? "block" : "none";
+  document.getElementById("adminMsg").innerText = "";
+  renderRequests();
+  document.getElementById("adminModal").classList.add("open");
+};
+window.closeAdminModal = function() {
+  document.getElementById("adminModal").classList.remove("open");
+};
+
+window.createMatch = async function() {
+  const msg = document.getElementById("adminMsg");
+  if (!firebaseReady || !isAdminUser(currentUser)) return;
+  try {
+    await addDoc(collection(db, "matches"), {
+      name: document.getElementById("matchName").value.trim() || "Tournament Match",
+      mode: document.getElementById("matchMode").value.trim() || "FF Survival",
+      time: document.getElementById("matchTime").value.trim() || "TBA",
+      entry: document.getElementById("matchEntry").value.trim() || "Free",
+      createdAt: serverTimestamp()
+    });
+    msg.style.color = "#00e676";
+    msg.innerText = "Match published!";
+  } catch (e) {
+    msg.style.color = "#ff5252";
+    msg.innerText = e.message;
+  }
+};
+
+window.createResult = async function() {
+  const msg = document.getElementById("adminMsg");
+  if (!firebaseReady || !isAdminUser(currentUser)) return;
+  try {
+    await addDoc(collection(db, "results"), {
+      title: document.getElementById("resultTitle").value.trim() || "Tournament",
+      winner: document.getElementById("resultWinner").value.trim() || "TBA",
+      prize: document.getElementById("resultPrize").value.trim() || "-",
+      createdAt: serverTimestamp()
+    });
+    msg.style.color = "#00e676";
+    msg.innerText = "Result published!";
+  } catch (e) {
+    msg.style.color = "#ff5252";
+    msg.innerText = e.message;
+  }
+};
+
+window.reviewRequest = async function(reqId, decision) {
+  const msg = document.getElementById("adminMsg");
+  if (!firebaseReady || !isAdminUser(currentUser)) return;
+  try {
+    const reqRef = doc(db, "coin_requests", reqId);
+    await runTransaction(db, async tx => {
+      const reqSnap = await tx.get(reqRef);
+      if (!reqSnap.exists()) throw new Error("Request not found");
+      const reqData = reqSnap.data();
+      if (reqData.status !== "pending") throw new Error("Already reviewed");
+
+      if (decision === "approved") {
+        const userRef = doc(db, "users", reqData.userId);
+        const userSnap = await tx.get(userRef);
+        const prevCoins = userSnap.exists() ? (Number(userSnap.data().coins) || 0) : 0;
+        tx.set(userRef, {
+          email: reqData.userEmail || "",
+          coins: prevCoins + (Number(reqData.coins) || 0)
+        }, { merge: true });
+      }
+      tx.update(reqRef, {
+        status: decision,
+        reviewedBy: currentUser.uid,
+        reviewedAt: serverTimestamp()
+      });
+    });
+    msg.style.color = "#00e676";
+    msg.innerText = `Request ${decision}!`;
+  } catch (e) {
+    msg.style.color = "#ff5252";
+    msg.innerText = e.message;
+  }
+};
+
+/* FIREBASE INIT & LISTENERS */
+function subscribeFirestore() {
+  unsubs.forEach(u => u());
+  unsubs = [];
+
+  unsubs.push(onSnapshot(collection(db, "matches"), snap => {
+    matchesData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderMatchesAndResults();
+  }, () => {}));
+
+  unsubs.push(onSnapshot(collection(db, "results"), snap => {
+    resultsData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderMatchesAndResults();
+  }, () => {}));
+
+  unsubs.push(onSnapshot(collection(db, "coin_requests"), snap => {
+    requestsData = snap.docs
+      .map(d => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    renderRequests();
+  }, () => {}));
+}
+
+async function initFirebase() {
+  const raw = readStorage(KEYS.fbConfig, "");
+  if (!raw) {
+    firebaseReady = false;
+    return;
+  }
+  try {
+    const cfg = JSON.parse(raw);
+    for (const app of getApps()) {
+      await deleteApp(app);
+    }
+    const app = initializeApp(cfg);
+    auth = getAuth(app);
+    db = getFirestore(app);
+    firebaseReady = true;
+    subscribeFirestore();
+
+    onAuthStateChanged(auth, async user => {
+      currentUser = user;
+      updateBanner();
+      syncProfileUI();
+      if (user) {
+        const uRef = doc(db, "users", user.uid);
+        const uSnap = await getDoc(uRef);
+        if (!uSnap.exists()) {
+          await setDoc(uRef, { email: user.email || "", coins: 0, createdAt: serverTimestamp() }, { merge: true });
+        }
+        const userUnsub = onSnapshot(uRef, snap => {
+          userCoins = snap.exists() ? (Number(snap.data().coins) || 0) : 0;
+          renderCoins();
+        });
+        unsubs.push(userUnsub);
+      } else {
+        userCoins = 0;
+        renderCoins();
+      }
+      renderRequests();
+    });
+  } catch {
+    firebaseReady = false;
+    updateBanner();
+  }
+}
+
+function loadDemoData() {
+  try { matchesData = JSON.parse(readStorage(KEYS.demoMatches, "[]")) || []; } catch { matchesData = []; }
+  try { resultsData = JSON.parse(readStorage(KEYS.demoResults, "[]")) || []; } catch { resultsData = []; }
+  try { requestsData = JSON.parse(readStorage(KEYS.demoRequests, "[]")) || []; } catch { requestsData = []; }
+}
+
+loadDemoData();
+updatePaymentUI();
+renderCoins();
+renderMatchesAndResults();
+renderRequests();
+syncProfileUI();
+updateBanner();
+initFirebase();
+</script>
+</body>
+</html>
+```
